@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Чат Twynell</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { background:#13101c; color:#fff; font:14px system-ui; height:100vh; display:flex; flex-direction:column; }
+    .header { padding:8px 12px; background:rgba(29,23,48,0.9); border-bottom:1px solid rgba(179,136,255,0.15); }
+    .header h1 { font-size:14px; color:#ff6b9d; }
+    .header .pin-btn { float:right; background:none; border:1px solid rgba(179,136,255,0.3); color:#ffa6c9; border-radius:8px; padding:2px 8px; font-size:11px; cursor:pointer; }
+    .msgs { flex:1; overflow-y:auto; padding:8px; display:flex; flex-direction:column; gap:6px; }
+    .msg { display:flex; align-items:flex-start; gap:6px; max-width:90%; }
+    .msg.mine { align-self:flex-end; flex-direction:row-reverse; }
+    .msg .avatar { width:22px; height:22px; border-radius:50%; background:rgba(179,136,255,0.15); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:10px; color:rgba(179,136,255,0.5); }
+    .msg .bubble { border-radius:14px; padding:6px 10px; font-size:13px; }
+    .msg.mine .bubble { background:#ff6b9d; color:#13101c; }
+    .msg.other .bubble { background:rgba(19,16,28,0.8); }
+    .msg .name { font-size:10px; font-weight:600; margin-bottom:2px; }
+    .msg.mine .name { display:none; }
+    .input-row { padding:8px; display:flex; gap:6px; border-top:1px solid rgba(179,136,255,0.1); }
+    .input-row input { flex:1; background:rgba(19,16,28,0.7); border:1px solid rgba(179,136,255,0.2); border-radius:10px; padding:6px 10px; color:#fff; outline:none; font-size:13px; }
+    .input-row button { background:linear-gradient(135deg,#ff6b9d,#ffa6c9); border:none; border-radius:10px; padding:6px 14px; color:#13101c; font-weight:600; cursor:pointer; font-size:13px; }
+    ::-webkit-scrollbar { width:3px; }
+    ::-webkit-scrollbar-thumb { background:rgba(255,107,157,0.3); border-radius:99px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>💬 Чат просмотра</h1>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <form class="input-row" id="form">
+    <input placeholder="Сообщение…" id="inp" />
+    <button type="submit">➤</button>
+  </form>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const roomId = params.get('room') || '';
+    const name = params.get('name') || '��';
+    const userId = params.get('uid') || '';
+
+    if (!roomId) { document.getElementById('msgs').innerHTML = '<div style="color:#ff6b9d;text-align:center;padding:20px">Нет комнаты</div>'; }
+
+    // Send/receive via parent window (main Twynell page)
+    function toParent(type, payload) {
+      try { window.opener.postMessage({ source: 'twynell-popout', type, payload }, '*'); } catch {}
+    }
+
+    // Listen for messages from parent
+    window.addEventListener('message', (ev) => {
+      const m = ev.data;
+      if (!m || m.source !== 'twynell-popout-event') return;
+      if (m.type === 'chat') {
+        addMsg(m.payload.displayName, m.payload.text, false);
+      }
+      if (m.type === 'history') {
+        (m.payload || []).forEach(c => addMsg(c.displayName, c.text, c.displayName === name));
+      }
+    });
+
+    function addMsg(from, text, mine) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + (mine ? 'mine' : 'other');
+      const ava = document.createElement('div');
+      ava.className = 'avatar';
+      ava.textContent = from.charAt(0).toUpperCase();
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      if (!mine) {
+        const n = document.createElement('div');
+        n.className = 'name';
+        n.textContent = from;
+        n.style.color = '#ff6b9d';
+        bubble.appendChild(n);
+      }
+      const txt = document.createElement('span');
+      txt.textContent = text;
+      bubble.appendChild(txt);
+      div.appendChild(ava);
+      div.appendChild(bubble);
+      document.getElementById('msgs').appendChild(div);
+      div.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Request chat history from parent
+    toParent('popout-ready', {});
+    window.addEventListener('load', () => { setTimeout(() => toParent('popout-ready', {}), 1000); });
+
+    document.getElementById('form').onsubmit = (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('inp');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      addMsg(name, text, true);
+      toParent('chat', { displayName: name, text });
+    };
+
+    setInterval(() => { window.focus(); }, 3000);
+  </script>
+</body>
+</html>

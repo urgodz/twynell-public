@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Метаданные виджета. updatePeriodMillis=0: обновления делает WorkManager
+     (системный минимум updatePeriodMillis — 30 мин и ненадёжен). -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="180dp"
+    android:minHeight="180dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:previewImage="@drawable/widget_placeholder"
+    android:initialLayout="@layout/romantic_widget"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" />

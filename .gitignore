@@ -1,0 +1,76 @@
+# secrets
+.env
+*.env
+!.env.example
+certs/
+secrets/
+*.jks
+*.keystore
+*.pem
+*.key
+*.crt
+*.token
+*.idsig
+
+# node
+node_modules/
+dist/
+build/
+*.log
+npm-debug.log*
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# mobile
+mobile/.expo/
+mobile/android/app/build/
+mobile/ios/build/
+*.apk
+*.aab
+*.keystore
+mobile/android/.gradle/
+
+# android-twa build artifacts
+android-twa/.gradle/
+android-twa/app/build/
+android-twa/build/
+android-twa/*.apk
+android-twa/*.apk.idsig
+
+# data
+data/
+*.sqlite
+
+# surge deploy
+.surge-token
+payload.tgz
+
+# gradle
+.gradle/
+local.properties
+
+# tools / jdk
+tools/
+claude/
+keys/
+temp/
+tmp/
+
+# surge dist
+web/dist/
+
+# desktop build
+desktop/build/
+desktop/node_modules/
+release/
+
+# downloads (large binaries)
+downloads/*.apk
+downloads/*.exe
+
+# supabase url (has secret)
+supabaseurl.txt

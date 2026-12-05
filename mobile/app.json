@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "Twynell",
+    "slug": "twynell",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "twynell",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "app.twynell",
+      "permissions": ["CAMERA", "RECORD_AUDIO", "INTERNET", "POST_NOTIFICATIONS"],
+      "useNextNotificationsApi": true
+    },
+    "ios": {
+      "bundleIdentifier": "app.twodate",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Камера нужна для совместных видеозвонков и фото.",
+        "NSMicrophoneUsageDescription": "Микрофон нужен для совместного просмотра со звуком."
+      }
+    },
+    "plugins": [
+      "react-native-webrtc",
+      [
+        "expo-build-properties",
+        {
+          "android": { "minSdkVersion": 24 },
+          "ios": { "deploymentTarget": "13.0" }
+        }
+      ]
+    ],
+    "extra": {
+      "apiBase": "https://example.com"
+    }
+  }
+}

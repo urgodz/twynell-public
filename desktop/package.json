@@ -1,0 +1,58 @@
+{
+  "name": "twynell-desktop",
+  "version": "1.31.0",
+  "description": "Twynell — настольное приложение для пар (Windows/Mac/Linux)",
+  "author": "Twynell",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "gen-icon": "node scripts/gen-icon.mjs",
+    "build:web": "npm --prefix ../web run build",
+    "start": "electron .",
+    "dev": "npm run build:web && electron .",
+    "dist": "npm run build:web && npm run gen-icon && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.5.2",
+    "cross-fetch": "^4.1.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "png-to-ico": "^2.1.8"
+  },
+  "build": {
+    "appId": "app.twynell.desktop",
+    "productName": "Twynell",
+    "copyright": "© Twynell",
+    "forceCodeSigning": false,
+    "directories": {
+      "output": "../release",
+      "buildResources": "build"
+    },
+    "files": ["main.js", "preload.js", "server.js", "package.json"],
+    "extraResources": [
+      { "from": "../web/dist", "to": "web" },
+      { "from": "build/icon.ico", "to": "icon.ico" }
+    ],
+    "win": {
+      "target": ["portable"],
+      "icon": "build/icon.ico",
+      "artifactName": "Twynell-Setup-${version}.${ext}",
+      "sign": null
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Twynell",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "uninstallDisplayName": "Twynell"
+    }
+  }
+}

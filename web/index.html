@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!--
+      CSP на уровне документа (второй рубеж к серверным заголовкам helmet).
+      В проде авторитетный CSP отдаёт сервер/nginx; здесь — для dev и как fallback.
+      Подставьте свои origin'ы API/WSS вместо localhost:8443.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self';
+        script-src 'self';
+        style-src 'self' 'unsafe-inline';
+        img-src 'self' data: blob: https:;
+        media-src 'self' blob:;
+        connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.ipify.org https://example.com wss://example.com https://localhost:8443 wss://localhost:8443;
+        frame-src 'self';
+        object-src 'none';
+        base-uri 'self';
+        frame-ancestors 'none';
+      "
+    />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+
+    <!-- PWA: установка на домашний экран (iPhone/Android) как «настоящее» приложение -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#1d1730" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Twynell" />
+
+    <title>Twynell 💞 — вместе</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

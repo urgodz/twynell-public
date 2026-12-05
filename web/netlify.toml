@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# SPA-fallback: существующие файлы (rtc.html, /assets/*) отдаются как есть,
+# а неизвестные пути (/watch, /friends…) — на index.html (клиентский роутинг).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

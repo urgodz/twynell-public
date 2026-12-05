@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      Документ изолированного WebRTC-iframe. Грузится родительским приложением
+      внутрь <iframe sandbox="allow-same-origin allow-scripts allow-forms">.
+      Собственный жёсткий CSP: только свои скрипты, никаких внешних коннектов,
+      кроме WSS-сигналинга. Медиа идёт через TURN (мимо CSP).
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'none';
+        script-src 'self';
+        style-src 'self' 'unsafe-inline';
+        media-src blob:;
+        connect-src 'self' https://*.supabase.co wss://*.supabase.co https://example.com wss://example.com https://localhost:8443 wss://localhost:8443;
+        img-src 'self' blob: data:;
+        base-uri 'none';
+      "
+    />
+    <title>Twynell RTC</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; }
+      #stage { width: 100%; height: 100%; object-fit: contain; background: #000; }
+      .hint { color:#ffa6c9; font:14px system-ui; padding:8px; }
+    </style>
+  </head>
+  <body>
+    <video id="stage" autoplay playsinline></video>
+    <div id="hint" class="hint"></div>
+    <script type="module" src="/src/watch/rtc.ts"></script>
+  </body>
+</html>
